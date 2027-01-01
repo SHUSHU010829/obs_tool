@@ -1,18 +1,8 @@
+import { r1, seeded } from '../random'
 import styles from '../zen.module.css'
 import { memo } from 'react'
 
 type Point = [number, number]
-
-/** Small seeded generator, so server and client draw the same tree. */
-function seeded(seed: number) {
-  let state = seed
-  return () => {
-    state = (state * 16807) % 2147483647
-    return state / 2147483647
-  }
-}
-
-const r1 = (n: number) => Math.round(n * 10) / 10
 
 /** One branch as a curve from a to b via c, with leaves hanging off both sides. */
 function branch(random: () => number, a: Point, c: Point, b: Point, leaves: number, size: number) {
@@ -74,12 +64,12 @@ function Foliage({ branches }: { branches: typeof FAR }) {
 }
 
 /**
- * Sunlight through leaves, falling on a plastered wall. Each layer is blurred
+ * Sunlight through leaves, falling on a sheet of old paper. Each layer is blurred
  * once and then only moved, which keeps the sway cheap inside OBS.
  */
 function Komorebi() {
   return (
-    <div className={styles.wall} aria-hidden>
+    <div className={styles.sheet} aria-hidden>
       <div className={`${styles.layer} ${styles.far}`}>
         <Foliage branches={FAR} />
       </div>
@@ -93,7 +83,6 @@ function Komorebi() {
       <div className={`${styles.layer} ${styles.near}`}>
         <Foliage branches={NEAR} />
       </div>
-      <div className={styles.plaster} />
     </div>
   )
 }

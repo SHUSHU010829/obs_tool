@@ -1,6 +1,6 @@
 import { isLight } from './light'
 import ZenChat from './zenChat'
-import { Noto_Serif_TC } from 'next/font/google'
+import { Noto_Serif_TC, Special_Elite } from 'next/font/google'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +11,13 @@ const notoSerifTC = Noto_Serif_TC({
   variable: '--font-noto-serif-tc',
 })
 
+// A worn typewriter face for Latin and numerals; Chinese falls through to the serif.
+const specialElite = Special_Elite({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-typewriter',
+})
+
 export default async function Index({
   searchParams,
 }: {
@@ -19,7 +26,7 @@ export default async function Index({
   const { light } = await searchParams
 
   return (
-    <div className={notoSerifTC.variable}>
+    <div className={`${notoSerifTC.variable} ${specialElite.variable}`}>
       <ZenChat fixedLight={isLight(light) ? light : undefined} />
     </div>
   )

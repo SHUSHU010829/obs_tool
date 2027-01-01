@@ -38,7 +38,7 @@ const OVERLAYS: OverlayEntry[] = [
   {
     id: 'chat-zen',
     name: '聊天室 木漏光',
-    description: '侘寂灰泥聊天框，低飽和配色與底片顆粒，葉影緩慢搖曳，光線隨時間變化；框外透明。',
+    description: '舊打字紙聊天框，低飽和配色與底片顆粒，葉影緩慢搖曳，光線隨時間變化；框外透明。',
     path: '/chat/zen',
     category: 'chat',
     hint: '建議寬 360 × 高 680；固定光線可加 ?light=morning、afternoon 或 night',
