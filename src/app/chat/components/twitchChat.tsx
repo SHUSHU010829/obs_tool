@@ -3,7 +3,7 @@
 import TwitchChatDebug from './debug'
 import { EmoteCache } from './emoteCache'
 import MessageFragment from './messageFragment'
-import { eventMotionProps, subPlanModifier } from './eventMotion'
+import { eventMotionProps, subPlanModifier, type MotionProps } from './eventMotion'
 import { BadgeSet, BadgeVersion, ChatMessage, ParsedEmote, SevenTVEmote } from './type'
 import { getChannelBadges, getGlobalBadges } from '@/api/twitchClient'
 import { useTwitchHypeTrain, type HypeTrainEvent } from '@/lib/twitchEventSub'
@@ -316,6 +316,13 @@ export const EventCardComponent = memo(({ msg }: { msg: ChatMessage }) => {
 
 EventCardComponent.displayName = 'EventCardComponent'
 
+const renderDefaultMessage = (msg: ChatMessage) =>
+  msg.type === 'message' ? (
+    <ChatMessageComponent msg={msg} />
+  ) : (
+    <EventCardComponent msg={msg} />
+  )
+
 export default function TwitchChat({
   channel,
   channelId,
@@ -323,6 +330,9 @@ export default function TwitchChat({
   messagesLimit = 200,
   debug = false,
   onMessage,
+  renderMessage = renderDefaultMessage,
+  getMotion = eventMotionProps,
+  listClassName = 'absolute bottom-0 left-0 right-0 flex flex-col gap-2 px-2 pb-4',
 }: {
   channel: string
   channelId: string
@@ -330,6 +340,9 @@ export default function TwitchChat({
   messagesLimit?: number
   debug?: boolean
   onMessage?: (msg: ChatMessage) => void
+  renderMessage?: (msg: ChatMessage) => React.ReactNode
+  getMotion?: (msg: ChatMessage) => MotionProps
+  listClassName?: string
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [sevenTVEmotes, setSevenTVEmotes] = useState<SevenTVEmote[]>([])
@@ -1023,10 +1036,10 @@ export default function TwitchChat({
   return (
     <>
       <div className='relative h-full w-full overflow-hidden'>
-        <div className='absolute bottom-0 left-0 right-0 flex flex-col gap-2 px-2 pb-4'>
+        <div className={listClassName}>
           <AnimatePresence initial={false} mode='popLayout'>
             {messages.map(msg => {
-              const motionProps = eventMotionProps(msg)
+              const motionProps = getMotion(msg)
               return (
                 <motion.div
                   key={msg.id}
@@ -1035,17 +1048,13 @@ export default function TwitchChat({
                   animate={motionProps.animate}
                   exit={motionProps.exit}
                   transition={{
-                    ...motionProps.transition,
                     layout: { duration: 0.2, ease: 'easeOut' },
+                    ...motionProps.transition,
                   }}
                   className='w-full'
                   style={{ willChange: 'transform, opacity' }}
                 >
-                  {msg.type === 'message' ? (
-                    <ChatMessageComponent msg={msg} />
-                  ) : (
-                    <EventCardComponent msg={msg} />
-                  )}
+                  {renderMessage(msg)}
                 </motion.div>
               )
             })}

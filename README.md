@@ -19,6 +19,20 @@ Twitch 直播主專用的 OBS 管理工具集，提供聊天顯示、歌曲播�
 - **右側欄**：訂閱 / 禮物 / Raid 等活動串流
 - Spotify 播放區塊：顯示曲名、歌手、播放進度條，換曲時淡入淡出動畫
 
+### 木漏光聊天框 (`/chat/zen`)
+- 讀書台用的純聊天框，框外透明，可直接疊在 OBS 畫面上
+- 舊打字紙質感（紙漿纖維、雜點、打字機字體、手撕紙邊）、低飽和配色與底片顆粒，葉影與光斑在框面上緩慢搖曳
+- 光線依當地時間切換：早晨（5–11 時）、午後（11–18 時）、夜晚；可用 `?light=morning`、`afternoon`、`night` 固定
+- 訊息原地浮現；訂閱、贈訂、Bits、Raid、發燒列車以一片光落在訊息上呈現
+- 不播放頻道點數獎勵影片，避免打斷讀書（需要時請另外加入 `/video`）
+
+### 軌道聊天框 (`/chat/orbit`)
+- 復古票券造型的太空海報風純聊天框（齒孔邊、撕線缺口），低飽和橘黑配色與底片顆粒，框外透明，可直接疊在 OBS 畫面上
+- 預設淺色，`?theme=dark` 切換暗色模式
+- 左側軸線就是時間軸：每則訊息是一顆星體，最新一則為橘色；台主／管理／VIP 為空心環
+- 訂閱、贈訂、Bits、Raid、發燒列車以橘色橫線與大數字呈現
+- 不播放頻道點數獎勵影片（需要時請另外加入 `/video`）
+
 ### Spotify Now Playing HUD (`/nowplaying`)
 - 科幻 / Cyberpunk 風格的音樂 HUD，**不是播放器**，專注於視覺呈現與即時同步
 - 顯示曲名、歌手、專輯封面、播放狀態（Playing / Paused）、播放時間、總長度、進度
@@ -200,6 +214,8 @@ obs_tool/
 2. 設定 URL 為對應功能的網址：
    - 聊天顯示（側欄）：`http://localhost:3000/chat`（建議 360 × 680）
    - 聊天室 Full HUD：`http://localhost:3000/chat/full`（建議 1280 × 720 或更大）
+   - 木漏光聊天框：`http://localhost:3000/chat/zen`（建議 360 × 680）
+   - 軌道聊天框：`http://localhost:3000/chat/orbit`（建議 360 × 680，暗色加 `?theme=dark`）
    - 時鐘顯示：`http://localhost:3000/clock?style=digital`
    - Spotify Now Playing HUD：`http://localhost:3000/nowplaying`（建議 920 × 200）
    - 歌曲列表：`http://localhost:3000/song`

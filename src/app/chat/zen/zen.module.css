@@ -1,0 +1,324 @@
+.stage {
+  width: 100vw;
+  height: 100vh;
+  padding: 14px;
+  overflow: hidden;
+}
+
+/* A sheet of old typing paper, torn by hand along every side. */
+.sheetStage {
+  /* afternoon: low, hazy sun on grey-beige paper */
+  --lit: #e2ddd3;
+  --wall: #c9c4ba;
+  --shade: #b3aea4;
+  --leaf: #736e65;
+  --leaf-strength: 0.54;
+  --spot: #f2ecdf;
+  --sun: #f0e8d6;
+  --sun-strength: 0.85;
+  --typed: var(--font-typewriter), var(--font-noto-serif-tc), serif;
+  --spot-strength: 0.34;
+  --grit: 0.6;
+  --grain: 0.5;
+  --ink: #2a2825;
+  --ink-soft: #423e39;
+  --core: #f1ede4;
+  --age: #6b5d4633;
+  --fleck: #4a433a8c;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  isolation: isolate;
+}
+
+/* Drawn apart from the sheet, so the moving light never re-renders it. */
+.shadow,
+.lip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shadow {
+  fill: #1e180f;
+  filter: blur(5px);
+  opacity: 0.34;
+  transform: translateY(3px);
+}
+
+/* Under the film grain, like the rest of the paper. */
+.lip {
+  z-index: -1;
+}
+
+.lipCore {
+  fill: var(--core);
+  fill-rule: evenodd;
+}
+
+/* The printed face ends in a slight step down to the core. */
+.lipShade {
+  fill: none;
+  stroke: var(--age);
+  stroke-width: 2.5;
+}
+
+.sheetStage[data-light='morning'] {
+  --lit: #e2e2de;
+  --wall: #c9cac6;
+  --shade: #b2b4b0;
+  --leaf: #6f7470;
+  --leaf-strength: 0.46;
+  --spot: #f4f4ee;
+  --sun: #f3f2e9;
+  --ink: #282a26;
+  --ink-soft: #3e423e;
+}
+
+/* Lamplight through the same leaves. */
+.sheetStage[data-light='night'] {
+  --lit: #574f45;
+  --wall: #3a3632;
+  --shade: #292725;
+  --leaf: #1d1814;
+  --leaf-strength: 0.5;
+  --spot: #a3917a;
+  --sun: #a68e6e;
+  --sun-strength: 0.34;
+  --spot-strength: 0.17;
+  --grit: 0.35;
+  --grain: 0.42;
+  --ink: #ebe6dd;
+  --ink-soft: #c6bdb0;
+  --core: #756b5e;
+  --age: #0000004d;
+  --fleck: #cbbfae4d;
+}
+
+/* ── Light ──────────────────────────────────────────── */
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 70% at 88% 6%, var(--lit), transparent 78%),
+    linear-gradient(200deg, var(--wall) 30%, var(--shade));
+}
+
+.layer {
+  position: absolute;
+  inset: -40px;
+  will-change: transform;
+}
+
+.layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.leaves {
+  fill: var(--leaf);
+}
+
+.stem {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 3;
+}
+
+/* Further from the wall: softer, slower, paler. */
+.far {
+  opacity: calc(var(--leaf-strength) * 0.8);
+  filter: blur(9px);
+  transform-origin: 100% 0;
+  animation: sway-far 19s ease-in-out infinite alternate;
+}
+
+.near {
+  opacity: var(--leaf-strength);
+  filter: blur(3.5px);
+  transform-origin: 100% 0;
+  animation: sway-near 13s ease-in-out infinite alternate;
+}
+
+.spots {
+  opacity: var(--spot-strength);
+  fill: var(--spot);
+  filter: blur(9px);
+  animation: drift 23s ease-in-out infinite alternate;
+}
+
+/* ── Paper ──────────────────────────────────────────── */
+
+/* Direct children of the frame: a shared wrapper would stop the tooth from
+   blending with the light beneath it. */
+.tooth,
+.pulp {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Matted pulp, lit from the upper right like everything else. */
+.tooth {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='5' seed='8' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='300' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23p)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: var(--grit);
+}
+
+.pulp {
+  fill: none;
+  stroke: var(--fleck);
+  stroke-linecap: round;
+  box-shadow: inset 0 0 26px var(--age);
+}
+
+@keyframes sway-far {
+  from {
+    transform: rotate(-1.6deg) translate(-6px, 0);
+  }
+  to {
+    transform: rotate(1.8deg) translate(8px, 6px);
+  }
+}
+
+@keyframes sway-near {
+  from {
+    transform: rotate(1.4deg) translate(4px, -3px);
+  }
+  to {
+    transform: rotate(-2.2deg) translate(-8px, 5px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-8px, -4px);
+  }
+  to {
+    transform: translate(10px, 8px);
+  }
+}
+
+/* ── Words ──────────────────────────────────────────── */
+
+.chat {
+  height: 100%;
+  mask-image: linear-gradient(transparent 12px, #000 110px);
+}
+
+.list {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 26px 30px;
+}
+
+.message,
+.event {
+  max-width: 34em;
+}
+
+/* Filtered per line of type, never over the moving light. */
+.meta,
+.text,
+.eventName,
+.eventDetail {
+  filter: url(#zen-typed);
+  letter-spacing: 0.02em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  color: var(--ink-soft);
+  font-family: var(--typed);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.text {
+  font-family: var(--typed);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.event {
+  position: relative;
+  padding: 10px 0;
+}
+
+.event::before {
+  position: absolute;
+  inset: -14px -20px -14px -40px;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--sun) 30%, transparent);
+  content: '';
+  opacity: var(--sun-strength);
+  transform: rotate(-4deg);
+  animation: sun-opens 4s ease-out;
+}
+
+.eventName {
+  font-family: var(--typed);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.eventDetail {
+  font-family: var(--typed);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.eventText {
+  margin-top: 6px;
+}
+
+@keyframes sun-opens {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .far,
+  .near,
+  .spots,
+  .event::before {
+    animation: none;
+  }
+}

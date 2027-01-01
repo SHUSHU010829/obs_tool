@@ -1,7 +1,7 @@
 'use client'
 
 import TwitchChat from '@/app/chat/components/twitchChat'
-import { useEffect, useState } from 'react'
+import { useDebugMode } from '../hooks/useDebugMode'
 import EventsFeed from './components/EventsFeed'
 import HudFooter from './components/HudFooter'
 import HudHeader from './components/HudHeader'
@@ -18,7 +18,7 @@ const CHANNEL_ID = '720691521'
 export default function FullscreenChat() {
   const telemetry = useStreamTelemetry()
   const aggregates = useChatAggregates(telemetry.startedAt)
-  const [debugMode, setDebugMode] = useState(false)
+  const debugMode = useDebugMode()
 
   useScoreFlush({
     channel: CHANNEL,
@@ -26,17 +26,6 @@ export default function FullscreenChat() {
     sessionId: telemetry.startedAt,
     getScores: aggregates.getAllScores,
   })
-
-  useEffect(() => {
-    const stored = localStorage.getItem('obs-debug-mode')
-    setDebugMode(stored === 'true')
-
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === 'obs-debug-mode') setDebugMode(e.newValue === 'true')
-    }
-    window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
-  }, [])
 
   return (
     <div

@@ -1,5 +1,6 @@
 'use client'
 
+import { useDebugMode } from '../hooks/useDebugMode'
 import TwitchChat from './twitchChat'
 import TwitchChatListener from '@/lib/twitch'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -10,20 +11,7 @@ export default function MainChat() {
   const [videoName, setVideoName] = useState('')
   const [playVideo, setPlayVideo] = useState(false)
   const [viewerCount, setViewerCount] = useState<number | null>(null)
-  const [debugMode, setDebugMode] = useState(false)
-
-  useEffect(() => {
-    const stored = localStorage.getItem('obs-debug-mode')
-    setDebugMode(stored === 'true')
-
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === 'obs-debug-mode') {
-        setDebugMode(e.newValue === 'true')
-      }
-    }
-    window.addEventListener('storage', handleStorage)
-    return () => window.removeEventListener('storage', handleStorage)
-  }, [])
+  const debugMode = useDebugMode()
 
   useEffect(() => {
     const fetchViewerCount = async () => {
