@@ -19,10 +19,11 @@ Twitch 直播主專用的 OBS 管理工具集，提供聊天顯示、歌曲播�
 - **右側欄**：訂閱 / 禮物 / Raid 等活動串流
 - Spotify 播放區塊：顯示曲名、歌手、播放進度條，換曲時淡入淡出動畫
 
-### 枯山水聊天室 (`/chat/zen`)
-- 讀書台用的日系禪風聊天欄，配色取自白川砂、苔與墨；`?theme=night` 為月夜配色
-- 直書中文數字顯示開播至今的時間，每滿半小時石頭旁的砂紋多一圈（從 3 圈到最多 10 圈）
-- 訊息原地淡入、沒有閃爍動畫；訂閱、贈訂、Bits、Raid、發燒列車以朱印呈現
+### 木漏光聊天框 (`/chat/zen`)
+- 讀書台用的純聊天框，框外透明，可直接疊在 OBS 畫面上
+- 侘寂灰泥質感，葉影與光斑在框面上緩慢搖曳
+- 光線依當地時間切換：早晨（5–11 時）、午後（11–18 時）、夜晚；可用 `?light=morning`、`afternoon`、`night` 固定
+- 訊息原地浮現；訂閱、贈訂、Bits、Raid、發燒列車以一片光落在訊息上呈現
 - 不播放頻道點數獎勵影片，避免打斷讀書（需要時請另外加入 `/video`）
 
 ### Y2K 光碟聊天室 (`/chat/y2k`)
@@ -211,7 +212,7 @@ obs_tool/
 2. 設定 URL 為對應功能的網址：
    - 聊天顯示（側欄）：`http://localhost:3000/chat`（建議 360 × 680）
    - 聊天室 Full HUD：`http://localhost:3000/chat/full`（建議 1280 × 720 或更大）
-   - 枯山水聊天室：`http://localhost:3000/chat/zen`（建議 360 × 680，夜間加 `?theme=night`）
+   - 木漏光聊天框：`http://localhost:3000/chat/zen`（建議 360 × 680）
    - Y2K 光碟聊天室：`http://localhost:3000/chat/y2k`（建議 360 × 680）
    - 時鐘顯示：`http://localhost:3000/clock?style=digital`
    - Spotify Now Playing HUD：`http://localhost:3000/nowplaying`（建議 920 × 200）

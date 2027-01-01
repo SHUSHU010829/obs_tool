@@ -1,26 +1,26 @@
+import { isLight } from './light'
 import ZenChat from './zenChat'
-import { LXGW_WenKai_TC } from 'next/font/google'
+import { Noto_Serif_TC } from 'next/font/google'
 
 export const dynamic = 'force-dynamic'
 
-// Based on a Japanese schoolbook hand, with full Traditional Chinese coverage.
 // Loaded here rather than in the root layout so other overlays don't pay for it.
-const wenKai = LXGW_WenKai_TC({
+const notoSerifTC = Noto_Serif_TC({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-wenkai',
+  weight: ['500', '700'],
+  variable: '--font-noto-serif-tc',
 })
 
 export default async function Index({
   searchParams,
 }: {
-  searchParams: Promise<{ theme?: string | string[] }>
+  searchParams: Promise<{ light?: string | string[] }>
 }) {
-  const { theme } = await searchParams
+  const { light } = await searchParams
 
   return (
-    <div className={wenKai.variable}>
-      <ZenChat theme={theme === 'night' ? 'night' : 'day'} />
+    <div className={notoSerifTC.variable}>
+      <ZenChat fixedLight={isLight(light) ? light : undefined} />
     </div>
   )
 }

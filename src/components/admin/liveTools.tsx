@@ -37,19 +37,11 @@ const OVERLAYS: OverlayEntry[] = [
   },
   {
     id: 'chat-zen',
-    name: '聊天室 枯山水',
-    description: '讀書台用的安靜聊天室：石庭、直書讀書時間，每半小時砂紋多一圈。',
+    name: '聊天室 木漏光',
+    description: '侘寂灰泥聊天框，葉影緩慢搖曳，光線隨時間變化；框外透明。',
     path: '/chat/zen',
     category: 'chat',
-    hint: '建議寬 360 × 高 680',
-  },
-  {
-    id: 'chat-zen-night',
-    name: '聊天室 枯山水（夜）',
-    description: '同一座石庭的月夜配色，適合深夜讀書。',
-    path: '/chat/zen?theme=night',
-    category: 'chat',
-    hint: '建議寬 360 × 高 680',
+    hint: '建議寬 360 × 高 680；固定光線可加 ?light=morning、afternoon 或 night',
   },
   {
     id: 'chat-y2k',
