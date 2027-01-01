@@ -46,7 +46,7 @@ const OVERLAYS: OverlayEntry[] = [
   {
     id: 'chat-orbit',
     name: '聊天室 軌道',
-    description: '復古太空海報風聊天框：紙感顆粒、低飽和橘黑雙色、網點行星；框外透明。',
+    description: '復古票券造型的太空海報風聊天框：紙感顆粒、低飽和橘黑雙色、網點行星；框外透明。',
     path: '/chat/orbit',
     category: 'chat',
     hint: '建議寬 360 × 高 680',

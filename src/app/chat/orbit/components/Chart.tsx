@@ -40,40 +40,43 @@ function Chart() {
 
   return (
     <div className={styles.chart} aria-hidden>
-      {/* Sight line from the axis, with its hatched sector */}
-      <svg className={styles.sector} viewBox='0 0 220 150'>
-        <defs>
-          <pattern
-            id='orbit-hatch'
-            width='5'
-            height='5'
-            patternUnits='userSpaceOnUse'
-            patternTransform='rotate(45)'
-          >
-            <path d='M0 0V5' className={styles.hatch} />
-          </pattern>
-        </defs>
-        <path d='M30 0V132L196 0Z' fill='url(#orbit-hatch)' />
-        <path d='M30 132L196 0' className={styles.sight} />
-      </svg>
+      <div className={styles.picture}>
+        {/* Sight line from the axis, with its hatched sector */}
+        <svg className={styles.sector} viewBox='0 0 220 150'>
+          <defs>
+            <pattern
+              id='orbit-hatch'
+              width='5'
+              height='5'
+              patternUnits='userSpaceOnUse'
+              patternTransform='rotate(45)'
+            >
+              <path d='M0 0V5' className={styles.hatch} />
+            </pattern>
+          </defs>
+          <path d='M30 0V132L196 0Z' fill='url(#orbit-hatch)' />
+          <path d='M30 132L196 0' className={styles.sight} />
+        </svg>
 
-      <svg className={styles.planet} viewBox='0 0 332 260'>
-        <clipPath id='orbit-globe'>
-          <circle cx={x} cy={y} r={r} />
-        </clipPath>
-        <circle cx={x} cy={y} r={r + 27} className={styles.orbit} />
-        <circle cx={x} cy={y} r={r + 46} className={styles.orbit} />
-        <circle cx={x} cy={y} r={r} className={styles.globe} />
-        <path d={PLANET_DOTS} className={styles.ink} clipPath='url(#orbit-globe)' />
-        <circle cx={x - 50} cy={y + 46} r='19' className={styles.sun} />
-        <g className={styles.orbiter} style={{ transformOrigin: `${x}px ${y}px` }}>
-          <circle cx={x} cy={y + r + 27} r='5' className={styles.ink} />
-        </g>
-        <g className={styles.orbiterSlow} style={{ transformOrigin: `${x}px ${y}px` }}>
-          <circle cx={x} cy={y + r + 46} r='5' className={styles.ring} />
-        </g>
-      </svg>
+        <svg className={styles.planet} viewBox='0 0 332 260'>
+          <clipPath id='orbit-globe'>
+            <circle cx={x} cy={y} r={r} />
+          </clipPath>
+          <circle cx={x} cy={y} r={r + 27} className={styles.orbit} />
+          <circle cx={x} cy={y} r={r + 46} className={styles.orbit} />
+          <circle cx={x} cy={y} r={r} className={styles.globe} />
+          <path d={PLANET_DOTS} className={styles.ink} clipPath='url(#orbit-globe)' />
+          <circle cx={x - 50} cy={y + 46} r='19' className={styles.sun} />
+          <g className={styles.orbiter} style={{ transformOrigin: `${x}px ${y}px` }}>
+            <circle cx={x - r - 27} cy={y} r='5' className={styles.ink} />
+          </g>
+          <g className={styles.orbiterSlow} style={{ transformOrigin: `${x}px ${y}px` }}>
+            <circle cx={x - r - 46} cy={y} r='5' className={styles.ring} />
+          </g>
+        </svg>
+      </div>
 
+      <div className={styles.tear} />
       <div className={styles.axis} />
     </div>
   )
