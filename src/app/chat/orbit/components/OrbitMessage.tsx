@@ -1,6 +1,6 @@
 'use client'
 
-import styles from '../y2k.module.css'
+import styles from '../orbit.module.css'
 import InlineMessage from '@/app/chat/components/inlineMessage'
 import { ChatMessage } from '@/app/chat/components/type'
 import { memo } from 'react'
@@ -12,30 +12,29 @@ function roleLabel(msg: ChatMessage): string | null {
   return null
 }
 
-export const Y2kMessage = memo(({ msg }: { msg: ChatMessage }) => {
+export const OrbitMessage = memo(({ msg }: { msg: ChatMessage }) => {
   const role = roleLabel(msg)
 
   return (
     <div className={styles.message}>
+      <span className={styles.body} data-ring={role !== null || undefined} aria-hidden />
       <div className={styles.meta}>
         <span className={styles.name}>{msg.user}</span>
-        {role && <span className={styles.role}>{role}</span>}
-        {msg.isFirstMessage && <span className={styles.role}>初次發言</span>}
-        <span className={styles.dash} aria-hidden />
+        {role && <span className={styles.note}>{role}</span>}
+        {msg.isFirstMessage && <span className={styles.note}>初次發言</span>}
       </div>
-      <div className={styles.bubble}>
+      <div className={styles.text}>
         <InlineMessage msg={msg} />
       </div>
     </div>
   )
 })
 
-Y2kMessage.displayName = 'Y2kMessage'
+OrbitMessage.displayName = 'OrbitMessage'
 
 type EventCopy = {
   value: string
   unit: string
-  kana: string
   name: string
   detail: string
 }
@@ -55,7 +54,6 @@ function describeEvent(msg: ChatMessage): EventCopy {
       return {
         value: msg.subMonths ? String(msg.subMonths) : tier,
         unit: msg.subMonths ? '個月' : '訂閱',
-        kana: '継続サブスク',
         name: msg.user,
         detail: `續訂了頻道（${tier}）`,
       }
@@ -63,7 +61,6 @@ function describeEvent(msg: ChatMessage): EventCopy {
       return {
         value: `×${msg.giftCount ?? 1}`,
         unit: '份',
-        kana: 'ギフト',
         name: msg.user,
         detail: `送出訂閱給大家（${tier}）`,
       }
@@ -71,7 +68,6 @@ function describeEvent(msg: ChatMessage): EventCopy {
       return {
         value: String(msg.bits ?? 0),
         unit: 'Bits',
-        kana: 'ビッツ',
         name: msg.user,
         detail: '贈送了 Bits',
       }
@@ -79,15 +75,13 @@ function describeEvent(msg: ChatMessage): EventCopy {
       return {
         value: String(msg.raidViewers ?? 0),
         unit: '人',
-        kana: 'レイド',
         name: msg.raidFrom || msg.user,
-        detail: '帶著觀眾來襲',
+        detail: '帶著觀眾來訪',
       }
     case 'hype_train':
       return {
         value: String(msg.hypeLevel ?? 1),
         unit: '級',
-        kana: 'ハイプトレイン',
         name: '發燒列車',
         detail: msg.hypeStage === 'end' ? '抵達終點' : '行進中',
       }
@@ -95,34 +89,32 @@ function describeEvent(msg: ChatMessage): EventCopy {
       return {
         value: tier,
         unit: '訂閱',
-        kana: '新規サブスク',
         name: msg.user,
         detail: '訂閱了頻道',
       }
   }
 }
 
-/** Events are printed like the spec label on the back of a game case. */
-export const Y2kEvent = memo(({ msg }: { msg: ChatMessage }) => {
-  const { value, unit, kana, name, detail } = describeEvent(msg)
+/** An event is a full orange body on the axis, with three bars shot out from it. */
+export const OrbitEvent = memo(({ msg }: { msg: ChatMessage }) => {
+  const { value, unit, name, detail } = describeEvent(msg)
 
   return (
-    <div className={styles.sticker}>
-      <div className={`${styles.cell} ${styles.stickerValue}`}>
-        <span className={styles.bigValue} data-long={value.length > 3}>
+    <div className={styles.event}>
+      <span className={styles.bigBody} aria-hidden />
+      <span className={styles.bars} aria-hidden />
+      <div className={styles.eventRow}>
+        <div className={styles.value}>
           {value}
-        </span>
-        <span className={styles.cellName}>{unit}</span>
-      </div>
-      <div className={`${styles.cell} ${styles.stickerBody}`}>
-        <span className={styles.stickerName}>{name}</span>
-        <span className={styles.stickerDetail}>{detail}</span>
-      </div>
-      <div className={`${styles.cell} ${styles.stickerKana}`} lang='ja'>
-        {kana}
+          <span className={styles.unit}>{unit}</span>
+        </div>
+        <div className={styles.eventWho}>
+          <div className={styles.eventName}>{name}</div>
+          <div className={styles.eventDetail}>{detail}</div>
+        </div>
       </div>
       {msg.message && (
-        <div className={`${styles.cell} ${styles.stickerText}`}>
+        <div className={styles.text}>
           <InlineMessage msg={msg} />
         </div>
       )}
@@ -130,4 +122,4 @@ export const Y2kEvent = memo(({ msg }: { msg: ChatMessage }) => {
   )
 })
 
-Y2kEvent.displayName = 'Y2kEvent'
+OrbitEvent.displayName = 'OrbitEvent'

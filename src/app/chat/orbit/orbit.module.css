@@ -1,0 +1,283 @@
+.stage {
+  width: 100vw;
+  height: 100vh;
+  padding: 14px;
+  overflow: hidden;
+}
+
+/* A two-colour print: black and one faded orange on grey stock. */
+.frame {
+  --paper: #cfccc5;
+  --paper-lit: #dfddd7;
+  --ink: #242322;
+  --ink-soft: #3b3936;
+  --orange: #b2664a;
+  --grain: 0.42;
+  --axis-x: 30px;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--paper);
+  box-shadow: 0 3px 12px #0000003d;
+  color: var(--ink);
+  font-family: var(--font-outfit), var(--font-noto-sans-tc), sans-serif;
+  isolation: isolate;
+}
+
+/* ── Chart ──────────────────────────────────────────── */
+
+.chart {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.sector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 150px;
+}
+
+.hatch {
+  stroke: var(--orange);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.sight {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.planet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 332px;
+  height: 260px;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--orange);
+  stroke-dasharray: 0 4;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.globe {
+  fill: var(--paper-lit);
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+/* Overprinted, so the halftone shows through. */
+.sun {
+  fill: var(--orange);
+  mix-blend-mode: multiply;
+}
+
+.ring {
+  fill: var(--paper);
+  stroke: var(--orange);
+  stroke-width: 2.5;
+}
+
+.orbiter {
+  animation: orbit 90s linear infinite;
+}
+
+.orbiterSlow {
+  animation: orbit 160s linear infinite reverse;
+}
+
+.axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--axis-x) - 2px);
+  width: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 13px, var(--ink) 13px 15px),
+    linear-gradient(var(--orange) 0 0) 50% 0 / 1.5px 100% no-repeat;
+}
+
+/* ── Chat ───────────────────────────────────────────── */
+
+.chat {
+  position: absolute;
+  inset: 132px 0 0;
+  mask-image: linear-gradient(transparent, #000 44px);
+}
+
+.list {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 22px 24px 54px;
+}
+
+.message,
+.event {
+  position: relative;
+  max-width: 34em;
+}
+
+/* Bodies sit on the axis: list padding minus axis position. */
+.body,
+.bigBody {
+  position: absolute;
+  left: calc(var(--axis-x) - 54px);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.body {
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  background: var(--ink);
+}
+
+.body[data-ring] {
+  top: 3px;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+/* The latest message is where we are now. */
+.list > :last-child .body {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+
+.list > :last-child .body[data-ring] {
+  background: var(--paper);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.text {
+  font-family: var(--font-noto-sans-tc), sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ── Events ─────────────────────────────────────────── */
+
+.event {
+  padding: 30px 0 4px;
+}
+
+.bigBody {
+  top: 0;
+  width: 34px;
+  height: 34px;
+  background: var(--orange);
+  mix-blend-mode: multiply;
+}
+
+.bars {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 0;
+  height: 14px;
+  background: repeating-linear-gradient(var(--orange) 0 3px, transparent 3px 5.5px);
+  transform-origin: 0 50%;
+  animation: shoot 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eventRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.value {
+  flex: none;
+  font-size: 52px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.unit {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.eventWho {
+  min-width: 0;
+}
+
+.eventName {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventDetail {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shoot {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbiter,
+  .orbiterSlow,
+  .bars {
+    animation: none;
+  }
+}

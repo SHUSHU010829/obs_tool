@@ -6,6 +6,7 @@ import { ZenEvent, ZenMessage } from './components/ZenMessage'
 import { useLight } from './hooks'
 import { Light } from './light'
 import styles from './zen.module.css'
+import FilmGrain from '@/app/chat/components/filmGrain'
 import TwitchChat from '@/app/chat/components/twitchChat'
 import { ChatMessage } from '@/app/chat/components/type'
 import { MotionConfig } from 'framer-motion'
@@ -50,6 +51,7 @@ export default function ZenChat({ fixedLight }: { fixedLight?: Light }) {
               listClassName={styles.list}
             />
           </div>
+          <FilmGrain />
         </div>
       </div>
     </MotionConfig>

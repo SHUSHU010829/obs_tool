@@ -21,14 +21,15 @@ Twitch 直播主專用的 OBS 管理工具集，提供聊天顯示、歌曲播�
 
 ### 木漏光聊天框 (`/chat/zen`)
 - 讀書台用的純聊天框，框外透明，可直接疊在 OBS 畫面上
-- 侘寂灰泥質感，葉影與光斑在框面上緩慢搖曳
+- 侘寂灰泥質感、低飽和配色與底片顆粒，葉影與光斑在框面上緩慢搖曳
 - 光線依當地時間切換：早晨（5–11 時）、午後（11–18 時）、夜晚；可用 `?light=morning`、`afternoon`、`night` 固定
 - 訊息原地浮現；訂閱、贈訂、Bits、Raid、發燒列車以一片光落在訊息上呈現
 - 不播放頻道點數獎勵影片，避免打斷讀書（需要時請另外加入 `/video`）
 
-### Y2K 光碟聊天室 (`/chat/y2k`)
-- 日系 Y2K 風格：炭黑顆粒底、骨白粗寬體、直書片假名、緩慢旋轉的虹彩光碟
-- 開播時以遊戲包裝標籤顯示觀看人數與開播時間；訂閱、Bits、Raid 等事件同樣印成標籤
+### 軌道聊天框 (`/chat/orbit`)
+- 復古太空海報風的純聊天框，低飽和橘黑配色與底片顆粒，框外透明，可直接疊在 OBS 畫面上
+- 左側軸線就是時間軸：每則訊息是一顆星體，最新一則為橘色；台主／管理／VIP 為空心環
+- 訂閱、贈訂、Bits、Raid、發燒列車以橘色橫線與大數字呈現
 - 不播放頻道點數獎勵影片（需要時請另外加入 `/video`）
 
 ### Spotify Now Playing HUD (`/nowplaying`)
@@ -213,7 +214,7 @@ obs_tool/
    - 聊天顯示（側欄）：`http://localhost:3000/chat`（建議 360 × 680）
    - 聊天室 Full HUD：`http://localhost:3000/chat/full`（建議 1280 × 720 或更大）
    - 木漏光聊天框：`http://localhost:3000/chat/zen`（建議 360 × 680）
-   - Y2K 光碟聊天室：`http://localhost:3000/chat/y2k`（建議 360 × 680）
+   - 軌道聊天框：`http://localhost:3000/chat/orbit`（建議 360 × 680）
    - 時鐘顯示：`http://localhost:3000/clock?style=digital`
    - Spotify Now Playing HUD：`http://localhost:3000/nowplaying`（建議 920 × 200）
    - 歌曲列表：`http://localhost:3000/song`

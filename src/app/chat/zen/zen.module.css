@@ -7,19 +7,20 @@
 
 /* A hand-finished plaster panel: no two corners quite match. */
 .frame {
-  /* afternoon: low gold sun on clay plaster */
-  --lit: #ece2cd;
-  --wall: #d5cab6;
-  --shade: #bfb4a1;
-  --leaf: #7d735f;
+  /* afternoon: low, hazy sun on grey-beige plaster */
+  --lit: #e2ddd3;
+  --wall: #c9c4ba;
+  --shade: #b3aea4;
+  --leaf: #736e65;
   --leaf-strength: 0.42;
-  --spot: #fff3d6;
-  --sun: #fff1cc;
+  --spot: #f2ecdf;
+  --sun: #f0e8d6;
   --sun-strength: 0.85;
   --spot-strength: 0.34;
   --grit: 0.45;
-  --ink: #2d2822;
-  --ink-soft: #574d40;
+  --grain: 0.5;
+  --ink: #2a2825;
+  --ink-soft: #4d4943;
   --edge: #fff8e866;
 
   position: relative;
@@ -33,31 +34,32 @@
 }
 
 .frame[data-light='morning'] {
-  --lit: #eceae1;
-  --wall: #d3d2c8;
-  --shade: #bbbcb3;
-  --leaf: #727a6d;
+  --lit: #e2e2de;
+  --wall: #c9cac6;
+  --shade: #b2b4b0;
+  --leaf: #6f7470;
   --leaf-strength: 0.36;
-  --spot: #fffdf0;
-  --sun: #fffbe8;
+  --spot: #f4f4ee;
+  --sun: #f3f2e9;
   --ink: #282a26;
-  --ink-soft: #4b5048;
+  --ink-soft: #484c48;
 }
 
 /* Lamplight through the same leaves. */
 .frame[data-light='night'] {
-  --lit: #6b5840;
-  --wall: #443a2f;
-  --shade: #2f2923;
+  --lit: #574f45;
+  --wall: #3a3632;
+  --shade: #292725;
   --leaf: #1d1814;
   --leaf-strength: 0.5;
-  --spot: #b98d55;
-  --sun: #c08f52;
+  --spot: #a3917a;
+  --sun: #a68e6e;
   --sun-strength: 0.34;
   --spot-strength: 0.17;
   --grit: 0.24;
-  --ink: #f1e8d9;
-  --ink-soft: #d0c1a9;
+  --grain: 0.42;
+  --ink: #ebe6dd;
+  --ink-soft: #c6bdb0;
   --edge: #f3d9a826;
 }
 
