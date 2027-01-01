@@ -36,6 +36,22 @@ const OVERLAYS: OverlayEntry[] = [
     hint: '建議 1280 × 720 或更大',
   },
   {
+    id: 'chat-zen',
+    name: '聊天室 枯山水',
+    description: '讀書台用的安靜聊天室：石庭、直書讀書時間，每半小時砂紋多一圈。',
+    path: '/chat/zen',
+    category: 'chat',
+    hint: '建議寬 360 × 高 680',
+  },
+  {
+    id: 'chat-zen-night',
+    name: '聊天室 枯山水（夜）',
+    description: '同一座石庭的月夜配色，適合深夜讀書。',
+    path: '/chat/zen?theme=night',
+    category: 'chat',
+    hint: '建議寬 360 × 高 680',
+  },
+  {
     id: 'nowplaying',
     name: 'Spotify Now Playing HUD',
     description: '科幻風格音樂 HUD：封面取色、動態波形、播放進度。可於「Now Playing HUD」分頁調整。',

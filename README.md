@@ -19,6 +19,12 @@ Twitch 直播主專用的 OBS 管理工具集，提供聊天顯示、歌曲播�
 - **右側欄**：訂閱 / 禮物 / Raid 等活動串流
 - Spotify 播放區塊：顯示曲名、歌手、播放進度條，換曲時淡入淡出動畫
 
+### 枯山水聊天室 (`/chat/zen`)
+- 讀書台用的日系禪風聊天欄，配色取自白川砂、苔與墨；`?theme=night` 為月夜配色
+- 直書中文數字顯示開播至今的時間，每滿半小時石頭旁的砂紋多一圈（從 3 圈到最多 10 圈）
+- 訊息原地淡入、沒有閃爍動畫；訂閱、贈訂、Bits、Raid、發燒列車以朱印呈現
+- 不播放頻道點數獎勵影片，避免打斷讀書（需要時請另外加入 `/video`）
+
 ### Spotify Now Playing HUD (`/nowplaying`)
 - 科幻 / Cyberpunk 風格的音樂 HUD，**不是播放器**，專注於視覺呈現與即時同步
 - 顯示曲名、歌手、專輯封面、播放狀態（Playing / Paused）、播放時間、總長度、進度
@@ -200,6 +206,7 @@ obs_tool/
 2. 設定 URL 為對應功能的網址：
    - 聊天顯示（側欄）：`http://localhost:3000/chat`（建議 360 × 680）
    - 聊天室 Full HUD：`http://localhost:3000/chat/full`（建議 1280 × 720 或更大）
+   - 枯山水聊天室：`http://localhost:3000/chat/zen`（建議 360 × 680，夜間加 `?theme=night`）
    - 時鐘顯示：`http://localhost:3000/clock?style=digital`
    - Spotify Now Playing HUD：`http://localhost:3000/nowplaying`（建議 920 × 200）
    - 歌曲列表：`http://localhost:3000/song`

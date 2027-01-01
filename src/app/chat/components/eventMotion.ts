@@ -8,10 +8,10 @@ export function subPlanModifier(plan?: string): 'tier-1' | 'tier-2' | 'tier-3' |
   return 'tier-1'
 }
 
-type MotionProps = {
-  initial: Record<string, number | number[]>
-  animate: Record<string, number | number[]>
-  exit: Record<string, number>
+export type MotionProps = {
+  initial: Record<string, number | string | number[]>
+  animate: Record<string, number | string | number[]>
+  exit: Record<string, number | string>
   transition: Transition
 }
 

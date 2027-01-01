@@ -1,0 +1,239 @@
+/* Karesansui: cool white gravel, granite, moss, ink. Vermilion is reserved for
+   the event seals. */
+.zen {
+  --sand: #d5d8d3;
+  --sand-shade: #b4b9b3;
+  --sand-light: #eceeea;
+  --stone-lit: #858c89;
+  --stone-dark: #474e4d;
+  --stone-facet: #a3aaa6;
+  --moss: #75854f;
+  --moss-front: #5b6b3c;
+  --ink: #242a2b;
+  --ink-soft: #505958;
+  --seal: #a8382a;
+  --seal-text: #f3f1ec;
+
+  /* 藍・苔・紫・茶・松葉・蘇芳 */
+  --name-0: #2c4a68;
+  --name-1: #46552a;
+  --name-2: #5b4269;
+  --name-3: #67472a;
+  --name-4: #245448;
+  --name-5: #783440;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-wenkai), var(--font-noto-sans-tc), serif;
+}
+
+/* The same garden by moonlight, for late sessions. */
+.zen[data-theme='night'] {
+  --sand: #2c3638;
+  --sand-shade: #1f2729;
+  --sand-light: #3b4749;
+  --stone-lit: #6b7777;
+  --stone-dark: #151b1d;
+  --stone-facet: #8e9b9a;
+  --moss: #4c5c3d;
+  --moss-front: #3a482f;
+  --ink: #e2e6e0;
+  --ink-soft: #a8b3af;
+  --seal: #b2483a;
+
+  --name-0: #9dbbd6;
+  --name-1: #b5c48c;
+  --name-2: #c6afd4;
+  --name-3: #d8b894;
+  --name-4: #93c4b3;
+  --name-5: #dda5ab;
+}
+
+/* ── Garden ─────────────────────────────────────────── */
+
+.garden {
+  position: relative;
+  flex: none;
+  height: clamp(150px, 32vh, 340px);
+}
+
+.gardenArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.furrowShade,
+.furrowLight,
+.ringShade,
+.ringLight {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.furrowShade {
+  stroke: var(--sand-shade);
+}
+
+.furrowLight {
+  stroke: var(--sand-light);
+}
+
+.ringShade {
+  stroke: var(--sand-shade);
+}
+
+.ringLight {
+  fill: var(--sand);
+  stroke: var(--sand-light);
+}
+
+.stoneLit {
+  stop-color: var(--stone-lit);
+}
+
+.stoneDark {
+  stop-color: var(--stone-dark);
+}
+
+.stoneFacet {
+  fill: var(--stone-facet);
+  opacity: 0.55;
+}
+
+.stoneShadow {
+  fill: var(--stone-dark);
+  opacity: 0.28;
+}
+
+.moss {
+  fill: var(--moss);
+}
+
+.mossFront {
+  fill: var(--moss-front);
+}
+
+/* A hanging scroll: blank paper so the text never sits on the furrows. */
+.scroll {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  padding: 18px 8px 16px;
+  background: var(--sand);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.elapsed {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+}
+
+/* ── Chat ───────────────────────────────────────────── */
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  mask-image: linear-gradient(transparent, #000 56px);
+}
+
+.list {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px 26px;
+}
+
+.message {
+  max-width: 34em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.text {
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.event {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 34em;
+  padding: 4px 0;
+}
+
+/* Hand-cut seal: corners are deliberately uneven. */
+.seal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 5px 3px 6px 4px;
+  background: var(--seal);
+  box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3px var(--seal-text);
+  color: var(--seal-text);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+.eventBody {
+  min-width: 0;
+}
+
+.eventName {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.eventDetail {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
