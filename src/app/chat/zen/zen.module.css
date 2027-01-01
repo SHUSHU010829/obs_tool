@@ -5,8 +5,8 @@
   overflow: hidden;
 }
 
-/* A sheet of old typing paper, trimmed by hand: no two corners quite match. */
-.frame {
+/* A sheet of old typing paper, torn by hand along every side. */
+.sheetStage {
   /* afternoon: low, hazy sun on grey-beige paper */
   --lit: #e2ddd3;
   --wall: #c9c4ba;
@@ -22,21 +22,60 @@
   --grain: 0.5;
   --ink: #2a2825;
   --ink-soft: #423e39;
-  --edge: #fff8e866;
+  --core: #f1ede4;
   --age: #6b5d4633;
   --fleck: #4a433a8c;
 
   position: relative;
   width: 100%;
   height: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border-radius: 3px 5px 2px 6px / 5px 2px 6px 3px;
-  box-shadow: 0 4px 14px #1e180f3d;
   color: var(--ink);
   isolation: isolate;
 }
 
-.frame[data-light='morning'] {
+/* Drawn apart from the sheet, so the moving light never re-renders it. */
+.shadow,
+.lip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.shadow {
+  fill: #1e180f;
+  filter: blur(5px);
+  opacity: 0.34;
+  transform: translateY(3px);
+}
+
+/* Under the film grain, like the rest of the paper. */
+.lip {
+  z-index: -1;
+}
+
+.lipCore {
+  fill: var(--core);
+  fill-rule: evenodd;
+}
+
+/* The printed face ends in a slight step down to the core. */
+.lipShade {
+  fill: none;
+  stroke: var(--age);
+  stroke-width: 2.5;
+}
+
+.sheetStage[data-light='morning'] {
   --lit: #e2e2de;
   --wall: #c9cac6;
   --shade: #b2b4b0;
@@ -49,7 +88,7 @@
 }
 
 /* Lamplight through the same leaves. */
-.frame[data-light='night'] {
+.sheetStage[data-light='night'] {
   --lit: #574f45;
   --wall: #3a3632;
   --shade: #292725;
@@ -63,7 +102,7 @@
   --grain: 0.42;
   --ink: #ebe6dd;
   --ink-soft: #c6bdb0;
-  --edge: #f3d9a826;
+  --core: #756b5e;
   --age: #0000004d;
   --fleck: #cbbfae4d;
 }
@@ -147,7 +186,7 @@
   fill: none;
   stroke: var(--fleck);
   stroke-linecap: round;
-  box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 26px var(--age);
+  box-shadow: inset 0 0 26px var(--age);
 }
 
 @keyframes sway-far {

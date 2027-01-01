@@ -3,6 +3,7 @@
 import { useDebugMode } from '../hooks/useDebugMode'
 import Komorebi from './components/Komorebi'
 import Paper from './components/Paper'
+import TornSheet from './components/TornSheet'
 import { ZenEvent, ZenMessage } from './components/ZenMessage'
 import { useLight } from './hooks'
 import { Light } from './light'
@@ -38,7 +39,7 @@ export default function ZenChat({ fixedLight }: { fixedLight?: Light }) {
       {/* Only the frame is painted; the page around it stays see-through in OBS. */}
       <style>{'html, body { background: transparent !important; }'}</style>
       <div className={styles.stage}>
-        <div className={styles.frame} data-light={light}>
+        <TornSheet light={light}>
           <Komorebi />
           <Paper />
           <div className={styles.chat}>
@@ -54,7 +55,7 @@ export default function ZenChat({ fixedLight }: { fixedLight?: Light }) {
             />
           </div>
           <FilmGrain />
-        </div>
+        </TornSheet>
       </div>
     </MotionConfig>
   )
