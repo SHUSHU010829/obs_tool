@@ -1,7 +1,7 @@
 'use client'
 
 import styles from '../zen.module.css'
-import MessageFragment from '@/app/chat/components/messageFragment'
+import InlineMessage from '@/app/chat/components/inlineMessage'
 import { ChatMessage } from '@/app/chat/components/type'
 import { memo } from 'react'
 
@@ -23,21 +23,6 @@ function roleLabel(msg: ChatMessage): string | null {
   return null
 }
 
-function MessageText({ msg }: { msg: ChatMessage }) {
-  return (
-    <>
-      {msg.messageFragments.map((fragment, index) => (
-        <MessageFragment
-          key={`${msg.id}-${index}`}
-          fragment={fragment}
-          messageId={msg.id}
-          index={index}
-        />
-      ))}
-    </>
-  )
-}
-
 export const ZenMessage = memo(({ msg }: { msg: ChatMessage }) => {
   const role = roleLabel(msg)
 
@@ -51,7 +36,7 @@ export const ZenMessage = memo(({ msg }: { msg: ChatMessage }) => {
         {msg.isFirstMessage && <span className={styles.note}>初次來訪</span>}
       </div>
       <div className={styles.text}>
-        <MessageText msg={msg} />
+        <InlineMessage msg={msg} />
       </div>
     </div>
   )
@@ -117,7 +102,7 @@ export const ZenEvent = memo(({ msg }: { msg: ChatMessage }) => {
         <div className={styles.eventDetail}>{detail}</div>
         {msg.message && (
           <div className={styles.text}>
-            <MessageText msg={msg} />
+            <InlineMessage msg={msg} />
           </div>
         )}
       </div>

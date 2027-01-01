@@ -52,6 +52,14 @@ const OVERLAYS: OverlayEntry[] = [
     hint: '建議寬 360 × 高 680',
   },
   {
+    id: 'chat-y2k',
+    name: '聊天室 Y2K 光碟',
+    description: '炭黑顆粒、虹彩光碟與遊戲包裝標籤，顯示觀看人數與開播時間。',
+    path: '/chat/y2k',
+    category: 'chat',
+    hint: '建議寬 360 × 高 680',
+  },
+  {
     id: 'nowplaying',
     name: 'Spotify Now Playing HUD',
     description: '科幻風格音樂 HUD：封面取色、動態波形、播放進度。可於「Now Playing HUD」分頁調整。',
