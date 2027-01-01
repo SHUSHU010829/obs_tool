@@ -28,6 +28,7 @@ Twitch 直播主專用的 OBS 管理工具集，提供聊天顯示、歌曲播�
 
 ### 軌道聊天框 (`/chat/orbit`)
 - 復古票券造型的太空海報風純聊天框（齒孔邊、撕線缺口），低飽和橘黑配色與底片顆粒，框外透明，可直接疊在 OBS 畫面上
+- 預設淺色，`?theme=dark` 切換暗色模式
 - 左側軸線就是時間軸：每則訊息是一顆星體，最新一則為橘色；台主／管理／VIP 為空心環
 - 訂閱、贈訂、Bits、Raid、發燒列車以橘色橫線與大數字呈現
 - 不播放頻道點數獎勵影片（需要時請另外加入 `/video`）
@@ -214,7 +215,7 @@ obs_tool/
    - 聊天顯示（側欄）：`http://localhost:3000/chat`（建議 360 × 680）
    - 聊天室 Full HUD：`http://localhost:3000/chat/full`（建議 1280 × 720 或更大）
    - 木漏光聊天框：`http://localhost:3000/chat/zen`（建議 360 × 680）
-   - 軌道聊天框：`http://localhost:3000/chat/orbit`（建議 360 × 680）
+   - 軌道聊天框：`http://localhost:3000/chat/orbit`（建議 360 × 680，暗色加 `?theme=dark`）
    - 時鐘顯示：`http://localhost:3000/clock?style=digital`
    - Spotify Now Playing HUD：`http://localhost:3000/nowplaying`（建議 920 × 200）
    - 歌曲列表：`http://localhost:3000/song`

@@ -24,7 +24,7 @@ const getRiseMotion = () => riseMotion
 const renderOrbitMessage = (msg: ChatMessage) =>
   msg.type === 'message' ? <OrbitMessage msg={msg} /> : <OrbitEvent msg={msg} />
 
-export default function OrbitChat() {
+export default function OrbitChat({ theme }: { theme: 'light' | 'dark' }) {
   const debugMode = useDebugMode()
 
   return (
@@ -32,7 +32,7 @@ export default function OrbitChat() {
       {/* Only the frame is painted; the page around it stays see-through in OBS. */}
       <style>{'html, body { background: transparent !important; }'}</style>
       <div className={styles.stage}>
-        <div className={styles.frame}>
+        <div className={styles.frame} data-theme={theme}>
           <Chart />
           <div className={styles.chat}>
             <TwitchChat

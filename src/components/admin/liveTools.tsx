@@ -52,6 +52,14 @@ const OVERLAYS: OverlayEntry[] = [
     hint: '建議寬 360 × 高 680',
   },
   {
+    id: 'chat-orbit-dark',
+    name: '聊天室 軌道（暗色）',
+    description: '同一張太空票券的夜間版：炭黑票紙、骨白墨色與磚橘。',
+    path: '/chat/orbit?theme=dark',
+    category: 'chat',
+    hint: '建議寬 360 × 高 680',
+  },
+  {
     id: 'nowplaying',
     name: 'Spotify Now Playing HUD',
     description: '科幻風格音樂 HUD：封面取色、動態波形、播放進度。可於「Now Playing HUD」分頁調整。',

@@ -9,7 +9,9 @@
    is cut with masks, so the stream really shows through the punched holes. */
 .frame {
   --paper: #cfccc5;
-  --paper-lit: #dfddd7;
+  --globe: #dfddd7;
+  --halftone: #242322;
+  --overprint: multiply;
   --ink: #242322;
   --ink-soft: #3b3936;
   --orange: #b2664a;
@@ -31,6 +33,19 @@
   color: var(--ink);
   font-family: var(--font-outfit), var(--font-noto-sans-tc), sans-serif;
   isolation: isolate;
+}
+
+/* Night stock. Multiplying onto black would swallow the orange, so it prints
+   opaque here. */
+.frame[data-theme='dark'] {
+  --paper: #292827;
+  --globe: #cbc6bb;
+  --halftone: #1f1e1d;
+  --overprint: normal;
+  --ink: #e3dfd6;
+  --ink-soft: #bdb7ac;
+  --orange: #c07355;
+  --grain: 0.38;
 }
 
 /* ── Chart ──────────────────────────────────────────── */
@@ -98,7 +113,12 @@
 }
 
 .globe {
-  fill: var(--paper-lit);
+  fill: var(--globe);
+}
+
+/* Dots always print the shadow side, so the planet is never a negative. */
+.halftone {
+  fill: var(--halftone);
 }
 
 .ink {
@@ -108,7 +128,7 @@
 /* Overprinted, so the halftone shows through. */
 .sun {
   fill: var(--orange);
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--overprint);
 }
 
 .ring {
@@ -233,7 +253,7 @@
   width: 34px;
   height: 34px;
   background: var(--orange);
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--overprint);
 }
 
 .bars {

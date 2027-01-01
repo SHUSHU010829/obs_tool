@@ -65,7 +65,7 @@ function Chart() {
           <circle cx={x} cy={y} r={r + 27} className={styles.orbit} />
           <circle cx={x} cy={y} r={r + 46} className={styles.orbit} />
           <circle cx={x} cy={y} r={r} className={styles.globe} />
-          <path d={PLANET_DOTS} className={styles.ink} clipPath='url(#orbit-globe)' />
+          <path d={PLANET_DOTS} className={styles.halftone} clipPath='url(#orbit-globe)' />
           <circle cx={x - 50} cy={y + 46} r='19' className={styles.sun} />
           <g className={styles.orbiter} style={{ transformOrigin: `${x}px ${y}px` }}>
             <circle cx={x - r - 27} cy={y} r='5' className={styles.ink} />

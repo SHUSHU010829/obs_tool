@@ -10,10 +10,16 @@ const outfit = Outfit({
   variable: '--font-outfit',
 })
 
-export default function Index() {
+export default async function Index({
+  searchParams,
+}: {
+  searchParams: Promise<{ theme?: string | string[] }>
+}) {
+  const { theme } = await searchParams
+
   return (
     <div className={outfit.variable}>
-      <OrbitChat />
+      <OrbitChat theme={theme === 'dark' ? 'dark' : 'light'} />
     </div>
   )
 }
